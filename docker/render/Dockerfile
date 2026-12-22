@@ -37,7 +37,4 @@ COPY docker/render/start.sh /start.sh
 # PHPの設定（バージョンを隠す・時刻の基準）を置く
 COPY docker/render/php.ini /usr/local/etc/php/conf.d/zz-custom.ini
 
-# AivenのCA証明書を置く（本番のDBと暗号化してつなぐときに使う）
-COPY docker/render/aiven-ca.pem /etc/ssl/aiven-ca.pem
-
 CMD ["sh", "/start.sh"]

@@ -45,8 +45,22 @@ jobs:
           R2_URL: https://pub-5be10e6d6538471c8e02649a37a13af7.r2.dev
         run: php artisan demo:reset
 
-      # リセット後、公開デモのページがちゃんと表示されるか確かめる（寝ていたら起きるまで最大6分待つ。起きるまでは 429 が返るので、3分では足りない日があった）
+      # リセット後、公開デモのページがちゃんと表示されるか確かめる（寝ていたら起きるまで最大6分待つ）
+      # 200 なら成功。429 は起き上がる途中なので、6分たっても 429 のままなら警告だけ出して成功扱いにする（GitHub からだと起きるのが遅い日がある）
+      # 500・404 など、ほかの返事は本当に壊れているので失敗にする（メールが来る）
       - name: Check public demo
-        run: curl --fail --silent --show-error --max-time 180 --retry 12 --retry-delay 30 --output /dev/null https://flea-market-app.onrender.com/
+        run: |
+          for i in $(seq 1 12); do
+            code=$(curl --silent --max-time 180 --output /dev/null --write-out '%{http_code}' https://flea-market-app.onrender.com/ || true)
+            echo "返事：$code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            if [ "$code" != "429" ] && [ "$code" != "000" ]; then exit 1; fi
+            sleep 30
+          done
+          if [ "$code" = "429" ]; then
+            echo "::warning::6分たってもサーバーが起き上がりませんでした（429）。リセットはできています"
+            exit 0
+          fi
+          exit 1
 
         

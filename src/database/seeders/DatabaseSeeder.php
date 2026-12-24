@@ -16,8 +16,8 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'test@example.com'],
             [
-                'name' => 'テスト太郎',
-                'password' => Hash::make('password'),
+                'name' => 'テストユーザー',
+                'password' => Hash::make('test1234'),
                 'postcode' => '163-8001',
                 'address' => '東京都新宿区西新宿2-8-1',
                 'email_verified_at' => now(),
@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'demo@example.com'],
             [
-                'name' => 'デモ次郎',
+                'name' => 'デモユーザー',
                 'password' => Hash::make('demo1234'),
                 'postcode' => '100-0005',
                 'address' => '東京都千代田区丸の内1-9-1',

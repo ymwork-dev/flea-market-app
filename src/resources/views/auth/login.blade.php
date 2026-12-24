@@ -50,7 +50,7 @@
         </div>
         <p class="demo-login-notice__accounts">
             手入力でもログインできます<br>
-            出品者: test@example.com / password<br>
+            出品者: test@example.com / test1234<br>
             購入者: demo@example.com / demo1234
         </p>
     </div>
